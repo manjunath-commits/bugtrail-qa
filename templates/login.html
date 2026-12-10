@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Log in</h1>
+<form method="post" class="card">
+  <label for="username">Username</label>
+  <input id="username" name="username" autocomplete="username">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password">
+  <button id="login">Log in</button>
+</form>
+{% endblock %}

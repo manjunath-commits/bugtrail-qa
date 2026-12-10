@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 id="bug-title">{{ bug.title }}</h1>
+<p>Status: <strong id="status">{{ bug.status }}</strong> · Severity: {{ bug.severity }} · Reported by {{ bug.reporter }}</p>
+<h2>Steps to reproduce</h2>
+<pre>{{ bug.steps }}</pre>
+{% if choices %}
+<form method="post" class="row start">
+  {% for choice in choices %}
+  <button name="status" value="{{ choice }}">Move to {{ choice }}</button>
+  {% endfor %}
+</form>
+{% endif %}
+<h2>History</h2>
+<ul id="history">
+  {% for h in history %}
+  <li>{{ h.old_status or "Created" }} → {{ h.new_status }} by {{ h.username }} at {{ h.changed_at }} UTC</li>
+  {% endfor %}
+</ul>
+{% endblock %}

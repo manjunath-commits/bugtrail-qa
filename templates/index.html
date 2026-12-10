@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <h1>Bugs</h1>
+  <a class="button" id="new-bug" href="{{ url_for('new_bug') }}">Report a bug</a>
+</div>
+<form method="get" class="row start">
+  <label for="severity">Severity</label>
+  <select id="severity" name="severity">
+    <option value="">All</option>
+    {% for s in severities %}<option {% if s == chosen %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <button id="filter">Filter</button>
+</form>
+{% if bugs %}
+<table>
+  <thead><tr><th>ID</th><th>Title</th><th>Severity</th><th>Status</th><th>Reporter</th></tr></thead>
+  <tbody>
+    {% for bug in bugs %}
+    <tr class="bug">
+      <td>{{ bug.id }}</td>
+      <td><a href="{{ url_for('bug_page', bug_id=bug.id) }}">{{ bug.title }}</a></td>
+      <td class="severity">{{ bug.severity }}</td>
+      <td>{{ bug.status }}</td>
+      <td>{{ bug.reporter }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p id="empty">No bugs found.</p>
+{% endif %}
+{% endblock %}

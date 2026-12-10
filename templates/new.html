@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Report a bug</h1>
+<form method="post" class="card">
+  <label for="title">Title</label>
+  <input id="title" name="title" value="{{ form.title or '' }}">
+  {% if errors.title %}<p class="error" id="title-error">{{ errors.title }}</p>{% endif %}
+  <label for="steps">Steps to reproduce</label>
+  <textarea id="steps" name="steps" rows="5">{{ form.steps or '' }}</textarea>
+  {% if errors.steps %}<p class="error" id="steps-error">{{ errors.steps }}</p>{% endif %}
+  <label for="severity">Severity</label>
+  <select id="severity" name="severity">
+    {% for s in severities %}<option {% if s == form.severity %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  {% if errors.severity %}<p class="error">{{ errors.severity }}</p>{% endif %}
+  <button id="save">Save bug</button>
+</form>
+{% endblock %}
